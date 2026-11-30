@@ -1,126 +1,105 @@
 # ROS 2 Robotics Learning
 
-My hands-on journey into robotics software development using **ROS 2 Humble, Python, and Ubuntu 22.04**.
+### Building Practical Skills in Robotics Software Development
 
-This repository contains practical exercises and projects developed while learning ROS 2, robot communication, robot description, simulation, and autonomous robotics.
+Welcome to my hands-on robotics development journey!
 
-## Environment
+This repository documents my practical learning and engineering projects using **ROS 2 Humble, Python, C++, URDF, Xacro, TF2, and Gazebo Simulation**.
 
-- **OS:** Ubuntu 22.04.5 LTS
-- **ROS 2:** Humble
-- **Python:** 3.10
-- **Architecture:** x86_64
+My objective is to develop strong foundations in robotics software engineering, robot modeling, simulation, sensor integration, and autonomous robotic systems through practical implementation.
+
+---
+
+## Technical Environment
+
+| Component | Details |
+|---|---|
+| Operating System | Ubuntu 22.04.5 LTS |
+| ROS Distribution | ROS 2 Humble |
+| Python | 3.10 |
+| Architecture | x86_64 |
+| Robot | AswinBot |
+| Simulation | Gazebo Sim |
+| Visualization | RViz2 |
+| Version Control | Git and GitHub |
 
 ## Learning Roadmap
 
-### Phase 1 — Python Fundamentals
-- [x] Python fundamentals
+My learning journey is organized into 13 phases, progressing from programming fundamentals to autonomous robotics development.
 
-### Phase 2 — Linux, Git and GitHub
-- [x] Linux fundamentals
-- [x] Git and GitHub workflow
-- [x] Repository setup and version control
+| Phase | Subject | Status |
+|---|---|---|
+| 01 | Python Fundamentals | Completed |
+| 02 | Linux, Git and GitHub | Completed |
+| 03 | ROS 2 Fundamentals | Completed |
+| 04 | URDF, Xacro and TF2 | Completed |
+| 05 | Gazebo Simulation | 7/8 lessons |
+| 06 | ROS 2 Control and Robot Manipulation | Upcoming |
+| 07 | Navigation2 and SLAM | Upcoming |
+| 08 | Sensors and Hardware Integration | Upcoming |
+| 09 | Advanced ROS 2 | Upcoming |
+| 10 | Computer Vision with OpenCV | Upcoming |
+| 11 | AI/ML for Robotics | Upcoming |
+| 12 | Autonomous Robotics Projects | Upcoming |
+| 13 | Portfolio and Job Preparation | Upcoming |
 
-### Phase 3 — ROS 2 Fundamentals
-- [x] ROS 2 installation and setup
-- [x] Understanding ROS 2 nodes
-- [x] Understanding ROS 2 topics
-- [x] Creating ROS 2 Python packages
-- [x] Publisher and subscriber communication
-- [x] ROS 2 topic commands
-- [x] Services and clients
-- [x] ROS 2 parameters
-- [x] ROS 2 actions
-- [x] Action feedback, results and cancellation
-- [x] AswinBot mini-project
-- [x] Integration testing
+---
 
-### Phase 4 — URDF, Xacro and TF2
-- [x] Understanding robot links and joints
-- [x] Creating URDF robot descriptions
-- [x] Visual geometry and materials
-- [x] Fixed, revolute and continuous joints
-- [x] Joint origins, axes and limits
-- [x] Xacro properties and macros
-- [x] Generating URDF from Xacro
-- [x] Understanding coordinate frames and TF2
-- [x] Visualizing robot models in RViz2
-- [x] Using robot_state_publisher
-- [x] Using joint_state_publisher_gui
-- [x] Building and launching the AswinBot robot model
-- [x] Phase 4 final project and documentation
+# Projects and Practical Work
 
-## Phase 3 Project — AswinBot ROS 2 Fundamentals
+## Phase 3 — ROS 2 Fundamentals
 
-AswinBot is a ROS 2 Python project combining fundamental ROS 2 communication mechanisms into one small robot software system.
+**Project: AswinBot ROS 2 Communication System**
 
-### Features
+Developed a ROS 2 Python package demonstrating fundamental robot communication mechanisms.
 
-- Periodic robot status publishing
-- Status message subscription
+### Implemented Features
+
+- ROS 2 node creation and management
+- Publisher and subscriber communication
 - Runtime parameter configuration
-- Service-based robot status checking
-- Action-based Fibonacci sequence execution
+- Service server and client implementation
+- Action server and client implementation
 - Action feedback and result handling
 - Action goal cancellation
+- Integration testing
 
 ### ROS 2 Architecture
 
-| Component | Name |
+| Component | Node |
 |---|---|
-| Status publisher node | `/aswinbot_status` |
-| Subscriber node | `/aswinbot_subscriber` |
-| Service server node | `/aswinbot_service_server` |
-| Service client node | `/aswinbot_service_client` |
-| Action server node | `/aswinbot_action_server` |
-| Action client node | `/aswinbot_action_client` |
+| Status Publisher | `/aswinbot_status` |
+| Status Subscriber | `/aswinbot_subscriber` |
+| Service Server | `/aswinbot_service_server` |
+| Service Client | `/aswinbot_service_client` |
+| Action Server | `/aswinbot_action_server` |
+| Action Client | `/aswinbot_action_client` |
 
-### Topic
+### Communication Interfaces
 
-| Topic | Message type | Purpose |
+| Type | Interface | Purpose |
 |---|---|---|
-| `/aswinbot/status` | `std_msgs/msg/String` | Publishes robot status |
-
-### Service
-
-| Service | Service type | Purpose |
-|---|---|---|
-| `/aswinbot/check_status` | `std_srvs/srv/Trigger` | Checks robot status |
-
-### Action
-
-| Action | Action type | Purpose |
-|---|---|---|
-| `/aswinbot/fibonacci` | `example_interfaces/action/Fibonacci` | Executes Fibonacci sequence with feedback, result and cancellation |
+| Topic | `/aswinbot/status` | Robot status publishing |
+| Service | `/aswinbot/check_status` | Robot status checking |
+| Action | `/aswinbot/fibonacci` | Fibonacci execution with feedback and cancellation |
 
 ### Parameters
 
-| Parameter | Default value | Purpose |
-|---|---|---|
-| `robot_name` | `AswinBot` | Robot name |
-| `speed` | `0.5` | Robot speed value |
+| Parameter | Default |
+|---|---|
+| `robot_name` | `AswinBot` |
+| `speed` | `0.5` |
 
-## Phase 3 — Build and Run
-
-Navigate to the ROS 2 workspace:
+### Build and Run
 
 ```bash
 cd ~/ros2-robotics-learning/phase_03_ros2_fundamentals/ros2_ws
-```
 
-Build the package:
-
-```bash
 colcon build
-```
-
-Source the workspace:
-
-```bash
 source install/setup.bash
 ```
 
-Run the nodes in separate terminals after sourcing the workspace:
+Run individual nodes in separate terminals after sourcing the workspace:
 
 ```bash
 ros2 run my_robot aswinbot_status
@@ -129,117 +108,183 @@ ros2 run my_robot aswinbot_service_server
 ros2 run my_robot aswinbot_action_server
 ```
 
-### Test the Service
+Test the service:
 
 ```bash
 ros2 service call /aswinbot/check_status std_srvs/srv/Trigger "{}"
 ```
 
-### Test the Action
+Run the action client:
 
 ```bash
 ros2 run my_robot aswinbot_action_client
 ```
 
-### Change Parameters
-
-```bash
-ros2 param set /aswinbot_status robot_name "MarsBot"
-ros2 param set /aswinbot_status speed 2.5
-```
-
-### Inspect ROS 2 Communication
+Inspect the ROS 2 graph:
 
 ```bash
 ros2 node list
 ros2 topic list
-ros2 topic info /aswinbot/status
 ros2 service list
 ros2 action list
 ```
 
-## Phase 4 Final Project — AswinBot Robot Description
+---
 
-The Phase 4 final project builds a complete robot description for AswinBot using URDF, Xacro, TF2 and RViz2.
+## Phase 4 — URDF, Xacro and TF2
 
-### Robot Features
+**Project: AswinBot Robot Description**
 
-- Five robot links:
-  - `base_link`
-  - `left_wheel_link`
-  - `right_wheel_link`
-  - `camera_link`
-  - `lidar_link`
-- Four joints connecting the robot links
-- Box and cylinder geometry
-- Visual and collision properties
-- Inertial properties for robot links
-- Reusable Xacro properties and macros
+Developed a complete robot description using URDF and Xacro, with coordinate frame visualization through TF2 and RViz2.
+
+### Robot Components
+
+- `base_link` — Main robot chassis
+- `left_wheel_link` — Left wheel
+- `right_wheel_link` — Right wheel
+- `camera_link` — Camera mounting frame
+- `lidar_link` — LiDAR mounting frame
+
+### Implemented Features
+
+- Robot links and joints
+- Fixed, revolute and continuous joints
+- Joint origins, axes and limits
+- Visual and collision geometry
+- Inertial properties
+- Xacro properties and reusable macros
 - Camera and LiDAR mounting frames
-- TF2 coordinate frame visualization
-- Interactive wheel joint movement
-- Automated ROS 2 launch file
-- RViz2 robot visualization
+- TF2 coordinate frame transformations
+- Robot state publishing
+- Interactive joint control
+- RViz2 visualization
+- Automated launch file
 
-### Robot Architecture
+### Technologies
 
-| Component | Description |
+| Technology | Application |
 |---|---|
-| `base_link` | Main robot chassis |
-| `left_wheel_link` | Left wheel |
-| `right_wheel_link` | Right wheel |
-| `camera_link` | Camera mounting frame |
-| `lidar_link` | LiDAR mounting frame |
+| URDF | Robot description |
+| Xacro | Reusable robot models |
+| TF2 | Coordinate frame transformations |
+| robot_state_publisher | Robot transform publishing |
+| joint_state_publisher_gui | Interactive joint control |
+| RViz2 | Robot visualization |
 
-### Technologies Used
-
-- URDF — Robot description
-- Xacro — Reusable robot description
-- TF2 — Coordinate frame transformations
-- robot_state_publisher — Publishes robot transforms
-- joint_state_publisher_gui — Interactive joint control
-- RViz2 — Robot visualization
-
-### Build and Launch Phase 4 Project
-
-Navigate to the final project's workspace:
+### Build and Launch
 
 ```bash
 cd ~/ros2-robotics-learning/phase_04_urdf_xacro_tf2/final_project/ros2_ws
-```
 
-Build:
-
-```bash
 colcon build
-```
-
-Source:
-
-```bash
 source install/setup.bash
-```
 
-Launch AswinBot:
-
-```bash
 ros2 launch aswinbot_description display.launch.py
 ```
 
-The robot model opens in RViz2 with its joint controls.
-
-### Validate the Robot Description
+Validate the robot description:
 
 ```bash
 cd src/aswinbot_description/urdf
+
 xacro aswinbot.urdf.xacro -o /tmp/aswinbot.urdf
+
 check_urdf /tmp/aswinbot.urdf
 ```
 
-## Repository Structure
+---
+
+## Phase 5 — Gazebo Simulation
+
+<sub>Progress: 7/8 lessons completed — Final project in progress</sub>
+
+**Project: AswinBot Gazebo Simulation and Sensor Integration**
+
+This phase focuses on bringing the AswinBot robot into a simulated environment and integrating simulated sensors with ROS 2.
+
+### Implemented Work
+
+**1. Gazebo Fundamentals**
+
+- Gazebo Sim environment setup
+- Understanding SDF world descriptions
+- World structure and physics
+- Robot spawning and simulation testing
+
+**2. Robot Simulation**
+
+- AswinBot model integration
+- Robot spawning in Gazebo
+- Gravity and physics testing
+- Robot stability and inertial property corrections
+- Wheel and caster configuration
+
+**3. Simulated Sensors**
+
+- GPU LiDAR sensor integration
+- Camera sensor integration
+- Sensor configuration and output inspection
+
+**4. LiDAR Verification**
+
+Verified the simulated LiDAR sensor and its scan output.
+
+| Property | Value |
+|---|---|
+| Sensor | GPU LiDAR |
+| Topic | `/lidar/scan` |
+| Gazebo message type | `ignition.msgs.LaserScan` |
+| Field of view | 360° |
+| Samples | 360 |
+| Update rate | 10 Hz |
+| Range | 0.1–10 m |
+
+**5. Camera Verification**
+
+Verified camera image publishing in Gazebo.
+
+| Property | Value |
+|---|---|
+| Topic | `/camera/image` |
+| Gazebo message type | `ignition.msgs.Image` |
+| Resolution | 640 × 480 |
+| Encoding | RGB8 |
+
+**6. ROS 2 and Gazebo Integration**
+
+Integrated simulated sensor data with ROS 2 using `ros_gz_bridge`.
+
+Verified ROS 2 sensor topics:
+
+| ROS 2 Topic | Message Type | Status |
+|---|---|---|
+| `/lidar/scan` | `sensor_msgs/msg/LaserScan` | Verified |
+| `/camera/image` | `sensor_msgs/msg/Image` | Verified |
+
+Camera image frames and LiDAR measurements were successfully received through ROS 2.
+
+### Simulation World Files
+
+- `aswinbot_warehouse.sdf` — Warehouse simulation environment
+- `gravity_test.sdf` — Physics and gravity testing environment
+
+### Current Development
+
+**AswinBot Independent Simulation Final Project**
+
+The final project is currently underway.
+
+The objective is to independently integrate the robot model, simulation environment, physics, sensors, and ROS 2 communication into one working robotic simulation.
+
+The project will include implementation, integration testing, validation, and technical documentation.
+
+---
+
+# Repository Structure
 
 ```text
 ros2-robotics-learning/
+│
 ├── README.md
 │
 ├── phase_03_ros2_fundamentals/
@@ -247,62 +292,79 @@ ros2-robotics-learning/
 │       └── src/
 │           └── my_robot/
 │               ├── my_robot/
-│               │   ├── robot_status.py
-│               │   ├── robot_publisher.py
-│               │   ├── robot_subscriber.py
-│               │   └── final_project/
-│               │       ├── robot_status.py
-│               │       ├── robot_subscriber.py
-│               │       ├── robot_service_server.py
-│               │       ├── robot_service_client.py
-│               │       ├── robot_action_server.py
-│               │       └── robot_action_client.py
 │               ├── package.xml
 │               └── setup.py
 │
-└── phase_04_urdf_xacro_tf2/
-    ├── ros2_ws/
-    │   └── src/
-    │       └── my_robot_description/
-    │
-    └── final_project/
-        ├── README.md
-        └── ros2_ws/
-            └── src/
-                └── aswinbot_description/
-                    ├── CMakeLists.txt
-                    ├── package.xml
-                    ├── AswinBot.gv
-                    ├── AswinBot.pdf
-                    ├── urdf/
-                    │   ├── aswinbot.urdf
-                    │   └── aswinbot.urdf.xacro
-                    ├── launch/
-                    │   └── display.launch.py
-                    └── rviz/
-                        └── aswinbot.rviz
+├── phase_04_urdf_xacro_tf2/
+│   ├── ros2_ws/
+│   └── final_project/
+│       ├── README.md
+│       └── ros2_ws/
+│           └── src/
+│               └── aswinbot_description/
+│                   ├── urdf/
+│                   ├── launch/
+│                   └── rviz/
+│
+└── phase_05_gazebo_simulation/
+    ├── worlds/
+    │   ├── aswinbot_warehouse.sdf
+    │   └── gravity_test.sdf
+    └── ...
 ```
 
-## Upcoming Learning Phases
-
-- **Phase 5:** Gazebo Simulation
-- **Phase 6:** ROS 2 Control and Robot Manipulation
-- **Phase 7:** Navigation2 and SLAM
-- **Phase 8:** Sensors and Hardware Integration
-- **Phase 9:** Advanced ROS 2
-- **Phase 10:** Computer Vision with OpenCV
-- **Phase 11:** AI/ML for Robotics
-- **Phase 12:** Autonomous Robotics Projects
-- **Phase 13:** Portfolio and Job Preparation
+The repository structure will continue expanding as new phases and projects are implemented.
 
 ---
 
-## Learning Progress
+# Technologies and Tools
+
+| Category | Technologies |
+|---|---|
+| Programming | Python, C++ |
+| Robotics Middleware | ROS 2 Humble |
+| Robot Modeling | URDF, Xacro |
+| Coordinate Frames | TF2 |
+| Simulation | Gazebo Sim |
+| Visualization | RViz2 |
+| Sensors | LiDAR, Camera |
+| Communication | Topics, Services, Actions |
+| Integration | ros_gz_bridge |
+| Operating System | Ubuntu Linux |
+| Version Control | Git, GitHub |
+
+---
+
+# Current Learning Progress
 
 - [x] Phase 1 — Python Fundamentals
 - [x] Phase 2 — Linux, Git and GitHub
 - [x] Phase 3 — ROS 2 Fundamentals
 - [x] Phase 4 — URDF, Xacro and TF2
-- [ ] Phase 5 — Gazebo Simulation
+- [ ] Phase 5 — Gazebo Simulation (7/8 lessons)
+- [ ] Phase 6 — ROS 2 Control and Robot Manipulation
+- [ ] Phase 7 — Navigation2 and SLAM
+- [ ] Phase 8 — Sensors and Hardware Integration
+- [ ] Phase 9 — Advanced ROS 2
+- [ ] Phase 10 — Computer Vision with OpenCV
+- [ ] Phase 11 — AI/ML for Robotics
+- [ ] Phase 12 — Autonomous Robotics Projects
+- [ ] Phase 13 — Portfolio and Job Preparation
 
-**This repository documents my practical journey toward becoming a Robotics Software Engineer.**
+---
+
+# About Me
+
+I'm Aswin Murugan, an engineering professional working toward a career in robotics software development.
+
+I enjoy learning through practical implementation, debugging, experimentation, and building robotic systems from the ground up.
+
+My current technical focus is ROS 2, robot modeling, Gazebo simulation, sensor integration, and autonomous robotics.
+
+### Connect
+
+- GitHub: [@Aswinmurugan4455](https://github.com/Aswinmurugan4455)
+
+---
+
+**Building, testing, debugging, and learning — one robotics project at a time.**
