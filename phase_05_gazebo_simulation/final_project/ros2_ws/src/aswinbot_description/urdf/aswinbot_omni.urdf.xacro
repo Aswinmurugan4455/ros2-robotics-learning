@@ -7,6 +7,14 @@
 
   <xacro:property name="wheel_radius" value="0.08"/>
   <xacro:property name="wheel_width" value="0.04"/>
+  <xacro:property name="hub_radius" value="0.05"/>
+  <xacro:property name="roller_radius" value="0.012"/>
+  <xacro:property name="roller_radial_offset" value="0.0005"/>
+  <xacro:property name="roller_center_radius" value="${wheel_radius - roller_radius - roller_radial_offset}"/>
+  <xacro:property name="roller_count" value="12"/>
+  <xacro:property name="roller_angle" value="${pi / 4}"/>
+  <xacro:property name="roller_length" value="0.024"/>
+  <xacro:property name="roller_spacing" value="${2 * pi / roller_count}"/>
 
   <xacro:property name="wheelbase" value="0.38"/>
   <xacro:property name="track_width" value="0.51"/>
