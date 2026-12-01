@@ -9,10 +9,10 @@
   <xacro:property name="wheel_width" value="0.04"/>
 
   <xacro:property name="wheelbase" value="0.38"/>
-  <xacro:property name="track_width" value="0.32"/>
+  <xacro:property name="track_width" value="0.51"/>
 
-  <xacro:property name="half_wheelbase" value="0.19"/>
-  <xacro:property name="half_track_width" value="0.16"/>
+  <xacro:property name="half_wheelbase" value="${wheelbase / 2}"/>
+  <xacro:property name="half_track_width" value="${track_width / 2}"/>
 
   <link name="base_link">
 
