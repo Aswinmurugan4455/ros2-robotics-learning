@@ -15,6 +15,10 @@
   <xacro:property name="roller_angle" value="${pi / 4}"/>
   <xacro:property name="roller_length" value="0.024"/>
   <xacro:property name="roller_spacing" value="${2 * pi / roller_count}"/>
+  <xacro:property name="roller_index" value="0"/>
+  <xacro:property name="roller_theta" value="${roller_index * roller_spacing}"/>
+  <xacro:property name="roller_x" value="${roller_center_radius * sin(roller_theta)}"/>
+  <xacro:property name="roller_z" value="${roller_center_radius * cos(roller_theta)}"/>
 
   <xacro:property name="wheelbase" value="0.38"/>
   <xacro:property name="track_width" value="0.51"/>
